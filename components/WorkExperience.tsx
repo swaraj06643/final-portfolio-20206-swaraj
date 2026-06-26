@@ -1,0 +1,130 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { ListItemReveal, SectionReveal } from "@/components/SectionReveal";
+import { experience } from "@/lib/experience";
+
+function CompanyLogo({
+  logo,
+  fallback,
+  company,
+}: {
+  logo?: string;
+  fallback: string;
+  company: string;
+}) {
+  const [error, setError] = useState(false);
+
+  if (!logo || error) {
+    return (
+      <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-surface text-xs font-medium text-muted">
+        {fallback}
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={logo}
+      alt={company}
+      width={40}
+      height={40}
+      className="h-10 w-10 rounded-sm object-cover"
+      onError={() => setError(true)}
+    />
+  );
+}
+
+export function WorkExperience() {
+  return (
+    <section id="experience" className="scroll-mt-20 border-t border-border py-20">
+      <SectionReveal>
+        <div className="mx-auto max-w-2xl px-6">
+          <h2 className="mb-2 text-2xl font-semibold">Work Experience</h2>
+          <p className="mb-10 text-lg text-muted">Where I&apos;ve been</p>
+
+          <ul className="divide-y divide-border">
+            {experience.map((job, index) => (
+              <ListItemReveal
+                key={`${job.company}-${job.period}`}
+                index={index}
+                className="py-8 first:pt-0"
+              >
+                <div className="flex gap-4">
+                  <CompanyLogo
+                    logo={job.logo}
+                    fallback={job.logoFallback}
+                    company={job.company}
+                  />
+                  <div className="flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-lg font-medium">
+                        {job.companyUrl ? (
+                          <Link
+                            href={job.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {job.company}
+                          </Link>
+                        ) : (
+                          job.company
+                        )}
+                      </h3>
+                      {job.ongoing && (
+                        <span className="inline-flex items-center gap-1.5 rounded-sm border border-border px-2 py-0.5 text-xs text-amber-600 dark:text-amber-400">
+                          <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+                          Ongoing
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-muted">
+                      {job.role}
+                    </p>
+                    <p className="mt-2 text-xs text-muted">
+                      Type: {job.type} | Period: {job.period} | Duration:{" "}
+                      {job.duration}
+                    </p>
+
+                    {job.ongoingProject && (
+                      <div className="mt-4 rounded-sm border border-border bg-surface px-3 py-3">
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted">
+                          Ongoing project
+                        </p>
+                        <p className="mt-1 text-sm font-medium text-foreground">
+                          {job.ongoingProject.name}
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">
+                          {job.ongoingProject.description}
+                        </p>
+                      </div>
+                    )}
+
+                    <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+                      {job.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted">
+                      {job.tags.map((tag, i) => (
+                        <span key={tag}>
+                          {tag}
+                          {i < job.tags.length - 1 && (
+                            <span className="ml-2 text-border">·</span>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </ListItemReveal>
+            ))}
+          </ul>
+        </div>
+      </SectionReveal>
+    </section>
+  );
+}

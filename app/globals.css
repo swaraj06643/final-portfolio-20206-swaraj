@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede9;
+  --text: #1f1c19;
+  --muted: #706d69;
+  --border: #dedad5;
+  --accent: #e8784a;
+}
+
+.dark {
+  --bg: #1f1c19;
+  --surface: #252220;
+  --text: #e8e6e3;
+  --muted: #888580;
+  --border: #302d2a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+@layer base {
+  a {
+    @apply underline-offset-2 hover:underline;
+  }
+}
