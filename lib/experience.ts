@@ -11,6 +11,9 @@ export type Experience = {
   ongoingProject?: {
     name: string;
     description: string;
+    image?: string;
+    githubUrl?: string;
+    liveUrl?: string;
   };
   bullets: string[];
   tags: string[];
@@ -18,7 +21,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: "MindBrain Innovations Pvt. Ltd., Bhubaneswar",
+    company: "MindBrain Innovations Pvt. Ltd. (Internship) , Bhubaneswar",
     companyUrl: "https://mindbrain.co.in",
     logo: "/logos/mindbrain.png",
     logoFallback: "MB",
@@ -30,7 +33,9 @@ export const experience: Experience[] = [
     ongoingProject: {
       name: "Podcast Buddy",
       description:
-        "A hassle-free podcast platform with single-click podcast generation on any topic.",
+        "AI-powered news-to-podcast platform — fetch news, summarize with Gemini, generate two-host dialogue, and deliver a playable MP3 episode.",
+      image: "/projects/podcast-buddy.png",
+      githubUrl: "https://github.com/sumandey7684/Podcast-buddy",
     },
     bullets: [
       "Building AI-powered applications with Python, LLMs, and generative AI workflows for real-world product use cases.",

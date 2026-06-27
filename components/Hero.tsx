@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Github, Instagram, Linkedin, Mail, Twitter } from "lucide-react";
 import { SectionReveal } from "@/components/SectionReveal";
-import { site, social } from "@/lib/social";
+import { site, social, creator } from "@/lib/social";
 
 const socialLinks = [
   { href: social.twitter, label: "Twitter", icon: Twitter },
@@ -73,6 +73,21 @@ export function Hero() {
               </Link>
             ))}
           </div>
+
+          <p className="mt-3 text-xs text-muted">
+            Content creator{" "}
+            <Link
+              href={social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-accent"
+            >
+              @{creator.handle}
+            </Link>
+            {" · "}
+            {creator.followers} followers · {creator.viewsLastMonth} views last
+            month
+          </p>
 
           <div className="mt-8 space-y-4 text-sm leading-relaxed text-foreground">
             <p>

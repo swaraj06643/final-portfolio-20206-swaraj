@@ -99,6 +99,28 @@ export function WorkExperience() {
                         <p className="mt-1 text-sm leading-relaxed text-muted">
                           {job.ongoingProject.description}
                         </p>
+
+                        {job.ongoingProject.image && job.ongoingProject.githubUrl && (
+                          <Link
+                            href={job.ongoingProject.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group mt-3 block max-w-[220px] no-underline hover:no-underline"
+                          >
+                            <div className="overflow-hidden rounded-sm border border-border transition-colors group-hover:border-muted">
+                              <Image
+                                src={job.ongoingProject.image}
+                                alt={job.ongoingProject.name}
+                                width={440}
+                                height={248}
+                                className="aspect-video w-full object-cover object-top"
+                              />
+                            </div>
+                            <span className="mt-1.5 block text-xs text-muted transition-colors group-hover:text-foreground">
+                              View on GitHub ↗
+                            </span>
+                          </Link>
+                        )}
                       </div>
                     )}
 
