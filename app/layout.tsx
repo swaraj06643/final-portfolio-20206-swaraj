@@ -3,7 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeColorMeta } from "@/components/ThemeColorMeta";
-import { ThemeBlurTransition } from "@/components/ThemeBlurTransition";
+import { ThemeTransitionProvider } from "@/components/ThemeTransitionProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -50,7 +50,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ThemeColorMeta />
-          <ThemeBlurTransition>{children}</ThemeBlurTransition>
+          <ThemeTransitionProvider>{children}</ThemeTransitionProvider>
         </ThemeProvider>
       </body>
     </html>

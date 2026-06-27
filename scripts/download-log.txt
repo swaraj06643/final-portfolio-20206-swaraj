@@ -1,0 +1,4 @@
+mindbrain https://mindbrain.co.in/favicon.ico => 200 text/html 534
+saved C:\Users\subha\final portfolio 20206 swaraj\public\logos\mindbrain.ico
+cttc https://giniskills.com/user/img/institutes/Central_Tool_Room_and_Training_Centre_(CTTC),_Bhubaneswar/Central_Tool_Room_and_Training_Centre_(CTTC),_Bhubaneswar_logo.png => 200 image/png 55734
+saved C:\Users\subha\final portfolio 20206 swaraj\public\logos\cttc.png

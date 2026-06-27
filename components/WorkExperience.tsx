@@ -6,34 +6,50 @@ import { useState } from "react";
 import { ListItemReveal, SectionReveal } from "@/components/SectionReveal";
 import { experience } from "@/lib/experience";
 
+const logoSizes = {
+  sm: "h-10 w-10",
+  md: "h-11 w-11",
+  lg: "h-16 w-16",
+} as const;
+
 function CompanyLogo({
   logo,
   fallback,
   company,
+  size = "md",
 }: {
   logo?: string;
   fallback: string;
   company: string;
+  size?: keyof typeof logoSizes;
 }) {
   const [error, setError] = useState(false);
+  const box = logoSizes[size];
+  const px = size === "lg" ? 64 : size === "sm" ? 40 : 44;
 
   if (!logo || error) {
     return (
-      <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-surface text-xs font-medium text-muted">
+      <div
+        className={`flex ${box} shrink-0 items-center justify-center rounded-sm border border-border bg-surface text-xs font-medium text-muted`}
+      >
         {fallback}
       </div>
     );
   }
 
   return (
-    <Image
-      src={logo}
-      alt={company}
-      width={40}
-      height={40}
-      className="h-10 w-10 rounded-sm object-cover"
-      onError={() => setError(true)}
-    />
+    <div
+      className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-white p-1 dark:bg-white`}
+    >
+      <Image
+        src={logo}
+        alt={company}
+        width={px}
+        height={px}
+        className="h-full w-full object-contain"
+        onError={() => setError(true)}
+      />
+    </div>
   );
 }
 
@@ -57,6 +73,7 @@ export function WorkExperience() {
                     logo={job.logo}
                     fallback={job.logoFallback}
                     company={job.company}
+                    size={job.logoSize}
                   />
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">

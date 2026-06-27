@@ -10,6 +10,7 @@
     "crop-profile": "node scripts/crop-profile.cjs"
   },
   "dependencies": {
+    "@upstash/redis": "^1.38.0",
     "framer-motion": "^11.15.0",
     "geist": "^1.3.1",
     "lucide-react": "^0.469.0",

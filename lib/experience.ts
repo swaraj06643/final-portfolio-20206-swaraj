@@ -3,6 +3,7 @@ export type Experience = {
   companyUrl?: string;
   logo?: string;
   logoFallback: string;
+  logoSize?: "sm" | "md" | "lg";
   role: string;
   type: string;
   period: string;
@@ -21,7 +22,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: "MindBrain Innovations Pvt. Ltd. (Internship) , Bhubaneswar",
+    company: "MindBrain Innovations Pvt. Ltd., Bhubaneswar",
     companyUrl: "https://mindbrain.co.in",
     logo: "/logos/mindbrain.png",
     logoFallback: "MB",
@@ -47,9 +48,10 @@ export const experience: Experience[] = [
   },
   {
     company: "CTTC Bhubaneswar",
-    companyUrl: "https://www.cttcindia.com",
+    companyUrl: "https://cttc.gov.in",
     logo: "/logos/cttc.png",
     logoFallback: "CT",
+    logoSize: "lg",
     role: "AI/ML Intern",
     type: "Internship",
     period: "Jun 2025 — Aug 2025",

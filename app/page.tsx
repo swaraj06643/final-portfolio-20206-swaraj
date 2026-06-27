@@ -7,6 +7,7 @@ import { Writing } from "@/components/Writing";
 import { Certifications } from "@/components/Certifications";
 import { SayHi } from "@/components/SayHi";
 import { Quote } from "@/components/Quote";
+import { VisitorCounter } from "@/components/VisitorCounter";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <Certifications />
         <SayHi />
         <Quote />
+        <VisitorCounter />
       </main>
       <Footer />
     </>
