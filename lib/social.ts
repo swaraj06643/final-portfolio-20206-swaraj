@@ -12,7 +12,7 @@ export const social = {
 export const creator = {
   handle: "thefalco_punch",
   followers: "4k",
-  viewsLastMonth: "700k+",
+  viewsLastMonth: "1M+",
 } as const;
 
 export const site = {
